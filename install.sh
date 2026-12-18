@@ -21,8 +21,8 @@ ARCHIVE="ward_${OS}_${ARCH}.tar.gz"
 DEST="${RUNNER_TEMP:-$(mktemp -d)}/ward-${VERSION}"
 mkdir -p "${DEST}"
 
-curl -fsSL --retry 3 --retry-delay 2 -o "${DEST}/${ARCHIVE}" "${BASE}/${ARCHIVE}"
-curl -fsSL --retry 3 --retry-delay 2 -o "${DEST}/checksums.txt" "${BASE}/checksums.txt"
+curl -fsSL --connect-timeout 15 --max-time 120 --retry 3 --retry-delay 2 --retry-connrefused --retry-all-errors -o "${DEST}/${ARCHIVE}" "${BASE}/${ARCHIVE}"
+curl -fsSL --connect-timeout 15 --max-time 120 --retry 3 --retry-delay 2 --retry-connrefused --retry-all-errors -o "${DEST}/checksums.txt" "${BASE}/checksums.txt"
 
 EXPECTED="$(grep " ${ARCHIVE}\$" "${DEST}/checksums.txt" | awk '{print $1}')"
 if [ -z "${EXPECTED}" ]; then
